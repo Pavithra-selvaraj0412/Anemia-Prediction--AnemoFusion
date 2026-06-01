@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Anemia Predictor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div id="login-section">
+  <div class="login-card">
+    <h1>🩺 Anemia Predictor</h1>
+    <p class="welcome-text">Welcome! Log in to check your HB levels and get personalized suggestions.</p>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button id="btn-login">Login</button>
+    <button id="btn-register">Register</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <h3>💉 Sections</h3>
+    <button onclick="scrollToSection('profile-section')">🧑 Patient Profile</button>
+    <button onclick="scrollToSection('upload-section')">📤 Upload</button>
+    <button onclick="scrollToSection('result')">📊 Results</button>
+    <button onclick="scrollToSection('history-section')">🕒 History</button>
+    <button onclick="scrollToSection('chatbot-section')">💬 Chatbot</button>
+    <hr>
+    <div id="user-box"></div>
+    <button id="btn-logout">🚪 Logout</button>
+  </div>
+
+  <div class="container">
+
+    <!-- PATIENT PROFILE -->
+    <div class="card" id="profile-section">
+      <h3>🧑 Patient Profile</h3>
+      <input id="patient-name" placeholder="Patient Name">
+      <input id="patient-age" placeholder="Age">
+      <select id="patient-gender">
+        <option value="">Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+      </select>
+    </div>
+
+<!-- UPLOAD -->
+<div class="card" id="upload-section">
+  <h3>📤 Upload Images</h3>
+
+  <label class="upload-label">👁️ Eye Image</label>
+  <input type="file" id="eye">
+
+  <label class="upload-label">💅 Nail Image</label>
+  <input type="file" id="nail">
+
+  <br><br>
+  <button id="btn-upload">Analyze HB 🩸</button>
+  <div id="loader" class="loader hidden"></div>
+</div>
+
+
+    <!-- RESULT -->
+    <div class="card hidden" id="result">
+      <h3>📊 Prediction Result</h3>
+      <div id="summary"></div>
+      <div id="thumbs"></div>
+      <canvas id="hbChart" width="200" height="200"></canvas>
+      <div id="hb-suggestions"></div>
+      <br>
+      <button id="download-report">📄 Download Report</button>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="card" id="history-section">
+      <h3>🕒 History</h3>
+      <button id="btn-history">Show/Hide History</button>
+      <div id="history-list" class="hidden"></div>
+    </div>
+
+    <!-- CHATBOT -->
+    <div class="card" id="chatbot-section">
+      <h3>💬 Chatbot</h3>
+      <div id="chat-log"></div>
+      <input id="chat-input" placeholder="Ask something...">
+      <button id="chat-send">Send</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+function scrollToSection(id){
+  const el=document.getElementById(id);
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
